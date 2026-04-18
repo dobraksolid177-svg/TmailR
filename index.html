@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tmail R - Temporary Email Service</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="navbar glass">
+            <div class="logo">
+                <span class="logo-icon">✉️</span>
+                <h1>Tmail <span>R</span></h1>
+            </div>
+            <button id="themeToggle" class="btn-icon" aria-label="Toggle Dark Mode">🌙</button>
+        </header>
+
+        <main>
+            <div class="hero">
+                <p class="desc">Gunakan email sementara ini untuk verifikasi agar privasimu tetap aman.</p>
+                
+                <div class="email-control glass">
+                    <div class="input-wrapper">
+                        <div id="loadingSpinner" class="spinner hidden"></div>
+                        <input type="text" id="emailDisplay" readonly placeholder="Generating email...">
+                    </div>
+                    <div class="action-buttons">
+                        <button id="btnCopy" class="btn btn-primary" aria-label="Copy Email">Copy</button>
+                        <button id="btnGenerate" class="btn btn-secondary" aria-label="Generate New Email">
+                            <span class="plus-icon">+</span> Baru
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard glass">
+                <div class="tabs">
+                    <button class="tab-btn active" data-target="updated">
+                        Updated <span id="badgeUpdated" class="badge">0</span>
+                    </button>
+                    <button class="tab-btn" data-target="inbox">Inbox</button>
+                </div>
+
+                <div id="listView" class="view-section active">
+                    <div class="list-header">
+                        <span>Pengirim</span>
+                        <span>Subjek</span>
+                    </div>
+                    <div id="messageList" class="message-list">
+                        <div class="empty-state">Belum ada pesan masuk...</div>
+                    </div>
+                </div>
+
+                <div id="detailView" class="view-section hidden">
+                    <button id="btnBack" class="btn-text">← Kembali</button>
+                    <div id="messageHeader" class="message-header">
+                        <h2 id="msgSubject">Subjek Pesan</h2>
+                        <p id="msgFrom">Dari: pengirim@example.com</p>
+                        <p id="msgDate" class="date">Waktu</p>
+                    </div>
+                    <div class="message-body">
+                        <iframe id="msgContent" sandbox="allow-same-origin" title="Message Content"></iframe>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
